@@ -1,0 +1,60 @@
+name: Snyk (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      node_version:
+        description: Node.js version
+        type: string
+        default: "20"
+      severity_threshold:
+        description: Snyk severity threshold (low|medium|high|critical)
+        type: string
+        default: "high"
+      all_projects:
+        description: Scan all detected projects (useful for monorepos)
+        type: boolean
+        default: false
+    secrets:
+      SNYK_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  snyk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version }}
+          cache: pnpm
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Snyk test
+        shell: bash
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          args=(test "--severity-threshold=${{ inputs.severity_threshold }}")
+          if [ "${{ inputs.all_projects }}" = "true" ]; then
+            args+=(--all-projects)
+          fi
+
+          pnpm dlx snyk@latest "${args[@]}"

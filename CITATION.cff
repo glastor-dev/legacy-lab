@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "legacy-lab"
+type: software
+version: "1.0.1"
+date-released: "2026-01-01"
+authors:
+  - family-names: "Cardoso"
+    given-names: "Andrés Antonio"
+    email: "glastor.info@gmail.com"
+repository-code: "https://github.com/glastor-dev/legacy-lab"
+url: "https://github.com/glastor-dev/legacy-lab"
+license: GPL-3.0-only
+keywords:
+  - React
+  - Vite
+  - TypeScript
+  - Tailwind CSS
+  - portfolio
+  - resume
+  - Vercel
+  - Gemini
+abstract: "Interactive portfolio builder built with React, Vite, and TypeScript. Includes a Builder + Preview experience, Tailwind styling with dark mode, and optional AI assistance via a serverless Gemini endpoint (/api/gemini)."
