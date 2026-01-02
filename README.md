@@ -42,7 +42,7 @@ La app cliente llama a `POST /api/gemini` y el backend (serverless) ejecuta Gemi
 
 1. Instalar dependencias:
    ```bash
-   npm install
+   pnpm install
    ```
 2. Crear un archivo `.env.local` en la raíz:
    ```bash
@@ -50,7 +50,7 @@ La app cliente llama a `POST /api/gemini` y el backend (serverless) ejecuta Gemi
    ```
 3. Levantar el entorno de desarrollo:
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
 ## Deploy en Vercel
@@ -62,9 +62,10 @@ La app cliente llama a `POST /api/gemini` y el backend (serverless) ejecuta Gemi
 
 ## Scripts
 
-- `npm run dev`: desarrollo
-- `npm run build`: build de producción
-- `npm run preview`: previsualizar build
+- `pnpm run dev`: desarrollo
+- `pnpm run build`: build de producción
+- `pnpm run preview`: previsualizar build
+- `pnpm run verify`: `tsc` + `build` + sanity-check anti “texto pegado”
 
 ## Seguridad
 
